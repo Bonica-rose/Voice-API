@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speech Color Changer</title>
+    <link rel="stylesheet" href="../css/index.css">
+    <style>
+        section{
+            padding: 35px;
+        }
+        button{
+            margin-top: 10px;
+            margin-left: 0;
+        }
+        .hints span {
+            text-shadow: 0px 0px 6px rgba(255, 255, 255, 0.7);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="page-title">
+            <h1>Voice API</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../pages/versions.html">Versions</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>Speech Color Changer</h2>
+            
+            <p class="hints"></p>
+            
+            <button>Start recognition</button>
+            
+            <p class="output"><em>...diagnostic messages</em></p>
+        </section>
+    </main>
+    <footer>
+        <p>© 2026 Voice API</p>
+    </footer>
+
+    <script>
+        var SpeechRecognition = SpeechRecognition || webkitSpeechRecognition;
+            var SpeechRecognitionEvent =
+                SpeechRecognitionEvent || webkitSpeechRecognitionEvent;
+
+            var colors = [
+                "aqua",
+                "azure",
+                "beige",
+                "bisque",
+                "black",
+                "blue",
+                "brown",
+                "chocolate",
+                "coral",
+                "crimson",
+                "cyan",
+                "fuchsia",
+                "ghostwhite",
+                "gold",
+                "goldenrod",
+                "gray",
+                "green",
+                "indigo",
+                "ivory",
+                "khaki",
+                "lavender",
+                "lime",
+                "linen",
+                "magenta",
+                "maroon",
+                "moccasin",
+                "navy",
+                "olive",
+                "orange",
+                "orchid",
+                "peru",
+                "pink",
+                "plum",
+                "purple",
+                "red",
+                "salmon",
+                "sienna",
+                "silver",
+                "snow",
+                "tan",
+                "teal",
+                "thistle",
+                "tomato",
+                "turquoise",
+                "violet",
+                "white",
+                "yellow",
+            ];
+
+            const recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.lang = "en-US";
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            const diagnostic = document.querySelector(".output");
+            const bg = document.querySelector("html");
+            const hints = document.querySelector(".hints");
+            const startBtn = document.querySelector("button");
+
+            let colorHTML = "";
+            colors.forEach(function (v, i, a) {
+                console.log(v, i);
+                colorHTML += '<span style="background-color:' + v + ';"> ' + v + " </span>";
+            });
+            hints.innerHTML =
+                "Press the button then say a color to change the background color of the app. Try " +
+                colorHTML +
+                ".";
+
+            startBtn.onclick = function () {
+                recognition.start();
+                console.log("Ready to receive a color command.");
+            };
+
+            recognition.onresult = function (event) {
+                const color = event.results[0][0].transcript;
+                diagnostic.textContent = "Result received: " + color + ".";
+                bg.style.backgroundColor = color;
+                console.log("Confidence: " + event.results[0][0].confidence);
+            };
+
+            recognition.onspeechend = function () {
+                recognition.stop();
+            };
+
+            recognition.onnomatch = function (event) {
+                diagnostic.textContent = "I didn't recognise that color.";
+            };
+
+            recognition.onerror = function (event) {
+                diagnostic.textContent = "Error occurred in recognition: " + event.error;
+            };
+    </script>
+</body>
+</html>

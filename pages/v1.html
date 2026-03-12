@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Controlling</title>
+    <link rel="stylesheet" href="../css/index.css">
+    <style>
+        section{
+            padding: 35px;
+        }
+        button{
+            margin-top: 10px;
+            margin-left: 0;
+        }
+        #info{
+            padding: 10px;
+            font-size: 14px;
+        }
+        #result{
+            margin-top: 20px;
+            font-size: 18px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="page-title">
+            <h1>Voice API</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../pages/versions.html">Versions</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>Voice Controlling Example</h2>
+            <button type="button" onclick="startListening()">Start Listening</button>
+            <p id="info">Voice commands : "Change background", "Make text bigger", "Reset</p>
+            <div id="result">Say something...</div>
+        </section>
+    </main>
+    <footer>
+        <p>© 2026 Voice API</p>
+    </footer>
+
+    <script>
+        const resultDiv = document.getElementById('result')
+        // saving original styles so we can reset
+        const originalStyles = {
+            backgroundColor: window.getComputedStyle(document.body).backgroundColor,
+            fontSize: window.getComputedStyle(resultDiv).fontSize
+        }
+
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if(!SpeechRecognition){ 
+            resultDiv.textContent = "Speech recognition not supported in this browser"
+        }else{
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'ml-IN'
+            recognition.interimResults = false
+            recognition.maxAlternatives = 1
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript.trim()
+                resultDiv.textContent = `You said: "${transcript}"`
+
+                //voice commands
+                if(transcript.includes('change background')){
+                    document.body.style.backgroundColor = '#ffeaa7'
+                }
+                else if(transcript.includes('make text bigger')){
+                    resultDiv.style.fontSize = '32px'
+                }
+                else if(transcript.includes('reset')){
+                    document.body.style.backgroundColor = originalStyles.backgroundColor
+                    resultDiv.style.fontSize = originalStyles.fontSize
+                }
+            }
+
+            recognition.onerror = (event) =>{
+                resultDiv.textContent = `Event occurred : ${event.error}`
+            }
+
+            function startListening(){
+                resultDiv.textContent = 'Listening...'
+                recognition.start()
+            }
+
+            window.startListening = startListening
+        }            
+    </script>
+</body>
+</html>

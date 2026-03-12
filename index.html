@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Data API in JavaScript</title>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.0.1/css/all.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <header>
+        <div class="page-title">
+            <h1>Voice API</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="pages/versions.html">Versions</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="pages" id="home">
+            <h2>Web Speech API</h2>
+            
+            <p>
+                The Web Speech API enables you to incorporate voice data into web apps.
+                The API has two parts: <b>SpeechSynthesis (Text-to-Speech)</b> and
+                <b>SpeechRecognition (Speech-to-Text)</b>.
+            </p>
+            
+            <h3>1️⃣ Main Features of the Web Speech API</h3>
+                
+            <h4>1. Speech Recognition (Speech → Text)</h4>
+            <ul>
+                <li>Captures audio from the microphone</li>
+                <li>Converts spoken words into text</li>
+                <li>Uses the <i>SpeechRecognition</i> interface</li>
+            </ul>
+            
+            <p><b>Example uses:</b></p>
+            <ul>
+                <li>Voice search</li>
+                <li>Voice commands</li>
+                <li>Dictation systems</li>
+            </ul>
+                
+            <p><b>Example JavaScript:</b></p>
+            <pre>
+                <code>
+                    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                    const recognition = new SpeechRecognition();
+                    
+                    recognition.onresult = function(event) {
+                        const transcript = event.results[0][0].transcript;
+                        console.log("You said: " + transcript);
+                    };
+                    
+                    recognition.start();
+                </code>
+            </pre>
+                
+            <h4>2. Speech Synthesis (Text → Speech)</h4>
+            <ul>
+                <li>Converts text into spoken voice</li>
+                <li>Uses the browser's built-in voices</li>
+                <li>Implemented with SpeechSynthesis and SpeechSynthesisUtterance</li>
+            </ul>
+                
+            <pre><code>
+                const text = "Hello, welcome to Web Speech API!";
+                const speech = new SpeechSynthesisUtterance(text);
+                
+                speechSynthesis.speak(speech);
+            </code></pre>
+                
+            <h3>2️⃣ Important Interfaces</h3>
+                
+            <table border="1" cellpadding="8">
+                <tr>
+                    <th>Interface</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td>SpeechRecognition</td>
+                    <td>Converts speech to text</td>
+                </tr>
+                <tr>
+                    <td>SpeechRecognitionEvent</td>
+                    <td>Stores recognition results</td>
+                </tr>
+                <tr>
+                    <td>SpeechSynthesis</td>
+                    <td>Controls speech output</td>
+                </tr>
+                <tr>
+                    <td>SpeechSynthesisUtterance</td>
+                    <td>Represents text to speak</td>
+                </tr>
+                <tr>
+                    <td>SpeechSynthesisVoice</td>
+                    <td>Voice options</td>
+                </tr>
+            </table>
+                
+            <h3>3️⃣ Browser Support</h3>
+            <ul>
+                <li>✅ Chrome / Chromium browsers – best support</li>
+                <li>✅ Edge – supported</li>
+                <li>⚠️ Safari – partial support</li>
+                <li>❌ Firefox – speech recognition not fully implemented</li>
+            </ul>
+                
+            <h3>4️⃣ Real-World Use Cases</h3>
+            <ul>
+                <li>Voice assistants in websites</li>
+                <li>Accessibility tools for visually impaired users</li>
+                <li>Voice search</li>
+                <li>Voice-controlled web apps</li>
+                <li>Dictation for forms</li>
+            </ul>
+                
+            <h3>5️⃣ Simple Example App</h3>
+            
+            <input id="output" placeholder="Speak something...">
+            <button onclick="start()">Start</button>
+            <p id="info"></p>            
+            <hr>           
+            
+                
+            <p><b>✅ In short:</b> The Web Speech API lets websites listen to users' voices
+                and speak back, enabling voice-controlled web applications.</p>
+        </section>
+    </main>
+    <footer><p>© 2026 Voice API</p></footer>
+
+    <script>
+        function start() {
+
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;             
+            if (SpeechRecognition) {
+                const recognition = new SpeechRecognition();
+                recognition.onresult = e => {
+                    document.getElementById("output").value = e.results[0][0].transcript;
+                };
+                recognition.start();
+            } else {
+                document.getElementById("info").textContent = "Your browser does not support Speech Recognition."
+                document.getElementById("info").style.color = "teal"
+            }
+        }
+    </script>
+</body>
+</html>
